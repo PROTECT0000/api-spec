@@ -1,0 +1,58 @@
+get:
+  tags: [Miners]
+  summary: List all miner positions for map
+  description: |
+    Returns all miners with their latest known positions and key metrics (TEMP, RSSI, HEAT INDEX, BATTERY) in a single response.
+    No pagination.
+    All fields in each item are populated (non-null) per the schema requirements.
+  operationId: listMinerPositions
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/miners.yaml#/MinerPositionList'
+          examples:
+            sample:
+              summary: Example with mixed statuses and positions
+              value:
+                items:
+                  - minerId: m-001
+                    name: Alice Chen
+                    deviceStatus: online
+                    lastKnownLocation:
+                      lat: -37.8136
+                      lng: 144.9631
+                      altitudeM: 12
+                    lastBodyTemp: 37.4
+                    lastHeatIndexC: 38.6
+                    lastSignalRssi: -65
+                    lastBatteryPct: 82
+                  - minerId: m-002
+                    name: Diego Ruiz
+                    deviceStatus: offline
+                    lastKnownLocation:
+                      lat: -37.8200
+                      lng: 144.9700
+                      altitudeM: 10
+                    lastBodyTemp: 36.9
+                    lastHeatIndexC: 37.5
+                    lastSignalRssi: -88
+                    lastBatteryPct: 12
+                  - minerId: m-003
+                    name: Fatima Khan
+                    deviceStatus: online
+                    lastKnownLocation:
+                      lat: -37.8162
+                      lng: 144.9675
+                    lastBodyTemp: 38.1
+                    lastHeatIndexC: 40.2
+                    lastSignalRssi: -72
+                    lastBatteryPct: 54
+            empty:
+              summary: No miners available
+              value:
+                items: []
+    '401':
+      $ref: '../components/responses.yaml#/Unauthorized'

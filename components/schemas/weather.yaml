@@ -1,0 +1,83 @@
+WeatherSeries:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+        properties:
+          timestamp:
+            type: string
+            format: date-time
+          temperatureC:
+            type: number
+        required: [timestamp, temperatureC]
+  required: [items]
+
+AvgBodyTemp:
+  type: object
+  properties:
+    averageBodyTempC:
+      type: number
+      nullable: true
+    sampleSize:
+      type: integer
+    computedAt:
+      type: string
+      format: date-time
+  required: [sampleSize, computedAt]
+
+WeatherForecast:
+  type: object
+  properties:
+    location:
+      type: object
+      properties:
+        lat: { type: number }
+        lng: { type: number }
+        name: { type: string, nullable: true }
+      required: [lat, lng]
+    items:
+      type: array
+      items:
+        $ref: '#/WeatherForecastItem'
+  required: [location, items]
+
+WeatherForecastItem:
+  type: object
+  properties:
+    timestamp: { type: string, format: date-time }
+    temperatureC: { type: number }
+    humidityPct: { type: integer }
+    windKph: { type: number }
+    probabilityOfRainPct: { type: integer }
+    condition:
+      type: object
+      properties:
+        code: { type: string }
+        label: { type: string }
+      required: [code, label]
+  required: [timestamp, temperatureC, humidityPct, windKph, probabilityOfRainPct, condition]
+
+Weather:
+  type: object
+  properties:
+    location:
+      type: object
+      properties:
+        lat: { type: number }
+        lng: { type: number }
+        name: { type: string, nullable: true }
+      required: [lat, lng]
+    updatedAt: { type: string, format: date-time }
+    temperatureC: { type: number }
+    humidityPct: { type: integer }
+    windKph: { type: number }
+    heatIndexC: { type: number, nullable: true }
+    condition:
+      type: object
+      properties:
+        code: { type: string }
+        label: { type: string }
+      required: [code, label]
+  required: [location, updatedAt, temperatureC, humidityPct, windKph, condition]

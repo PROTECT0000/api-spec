@@ -1,0 +1,35 @@
+LogEntry:
+  type: object
+  properties:
+    id:
+      type: string
+    timestamp:
+      type: string
+      format: date-time
+    level:
+      type: string
+      enum: [alert, warning, notice, info]
+    message:
+      type: string
+    minerId:
+      type: string
+      nullable: true
+    context:
+      type: object
+      additionalProperties: true
+      nullable: true
+  required: [id, timestamp, level, message]
+
+LogEntryList:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/LogEntry'
+    nextCursor:
+      type: string
+      nullable: true
+    hasMore:
+      type: boolean
+  required: [items, hasMore]

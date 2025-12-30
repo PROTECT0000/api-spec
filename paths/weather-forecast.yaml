@@ -1,0 +1,33 @@
+get:
+  tags: [Health]
+  summary: Weather forecast
+  description: Returns short-term hourly forecast for the next N hours at a location.
+  parameters:
+    - name: lat
+      in: query
+      description: Latitude
+      schema: { type: number }
+    - name: lng
+      in: query
+      description: Longitude
+      schema: { type: number }
+    - name: hours
+      in: query
+      description: Number of hours to forecast (max 24)
+      schema: { type: integer, minimum: 1, maximum: 24, default: 6 }
+  responses:
+    '200':
+      description: Hourly forecast
+      content:
+        application/json:
+          schema: { $ref: '../components/schemas/weather.yaml#/WeatherForecast' }
+          example:
+            location: { lat: -23.55, lng: 46.63, name: Mine A }
+            items:
+              - { timestamp: '2025-01-01T12:00:00Z', temperatureC: 31.2, humidityPct: 65, windKph: 12.0, probabilityOfRainPct: 10, condition: { code: partly_cloudy, label: Partly cloudy } }
+              - { timestamp: '2025-01-01T13:00:00Z', temperatureC: 32.0, humidityPct: 64, windKph: 13.2, probabilityOfRainPct: 15, condition: { code: sunny, label: Sunny } }
+              - { timestamp: '2025-01-01T14:00:00Z', temperatureC: 33.1, humidityPct: 60, windKph: 14.0, probabilityOfRainPct: 20, condition: { code: sunny, label: Sunny } }
+              - { timestamp: '2025-01-01T15:00:00Z', temperatureC: 33.5, humidityPct: 58, windKph: 15.3, probabilityOfRainPct: 25, condition: { code: partly_cloudy, label: Partly cloudy } }
+              - { timestamp: '2025-01-01T16:00:00Z', temperatureC: 32.8, humidityPct: 60, windKph: 13.7, probabilityOfRainPct: 30, condition: { code: partly_cloudy, label: Partly cloudy } }
+              - { timestamp: '2025-01-01T17:00:00Z', temperatureC: 31.0, humidityPct: 62, windKph: 12.5, probabilityOfRainPct: 35, condition: { code: light_rain, label: Light rain } }
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }

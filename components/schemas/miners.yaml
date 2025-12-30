@@ -1,0 +1,122 @@
+Miner:
+  type: object
+  properties:
+    minerId:
+      type: string
+    name:
+      type: string
+    deviceSerial:
+      type: string
+    team:
+      type: string
+      nullable: true
+    lastSeen:
+      type: string
+      format: date-time
+      nullable: true
+    lastKnownLocation:
+      $ref: './common.yaml#/Location'
+      nullable: true
+    lastBodyTemp:
+      type: number
+      nullable: true
+    lastHeatIndexC:
+      type: number
+      nullable: true
+    lastSignalRssi:
+      type: integer
+      nullable: true
+    lastBatteryPct:
+      type: integer
+      minimum: 0
+      maximum: 100
+      nullable: true
+    zone:
+      type: string
+      enum: [red, green, gray]
+      nullable: true
+    deviceStatus:
+      type: string
+      enum: [online, offline]
+      example: online
+  required: [minerId, name, deviceSerial, deviceStatus]
+
+MinerCreate:
+  type: object
+  properties:
+    minerId:
+      type: string
+    name:
+      type: string
+    deviceSerial:
+      type: string
+    team:
+      type: string
+      nullable: true
+  required: [minerId, name, deviceSerial]
+
+MinerUpdate:
+  type: object
+  properties:
+    name:
+      type: string
+    team:
+      type: string
+      nullable: true
+
+MinerList:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Miner'
+    nextCursor:
+      type: string
+      nullable: true
+    hasMore:
+      type: boolean
+  required: [items, hasMore]
+
+MinerProfileImage:
+  type: object
+  description: Profile picture metadata for a miner.
+  properties:
+    url:
+      type: string
+      format: uri
+      description: Publicly accessible image URL for the miner's profile photo.
+  required: [url]
+
+MinerPosition:
+  type: object
+  properties:
+    minerId:
+      type: string
+    name:
+      type: string
+    deviceStatus:
+      type: string
+      enum: [online, offline]
+    lastKnownLocation:
+      $ref: './common.yaml#/Location'
+    lastBodyTemp:
+      type: number
+    lastHeatIndexC:
+      type: number
+    lastSignalRssi:
+      type: integer
+    lastBatteryPct:
+      type: integer
+      minimum: 0
+      maximum: 100
+  required: [minerId, name, deviceStatus, lastKnownLocation, lastBodyTemp, lastHeatIndexC, lastSignalRssi, lastBatteryPct]
+
+MinerPositionList:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/MinerPosition'
+  required: [items]

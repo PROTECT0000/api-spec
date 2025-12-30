@@ -1,0 +1,28 @@
+get:
+  tags: [Health]
+  summary: Current weather at location
+  description: Returns current weather metrics for a given coordinate. If no coordinates are provided, returns the default site weather.
+  parameters:
+    - name: lat
+      in: query
+      description: Latitude
+      schema: { type: number }
+    - name: lng
+      in: query
+      description: Longitude
+      schema: { type: number }
+  responses:
+    '200':
+      description: Current weather
+      content:
+        application/json:
+          schema: { $ref: '../components/schemas/weather.yaml#/Weather' }
+          example:
+            location: { lat: -23.55, lng: 46.63, name: Mine A }
+            updatedAt: '2025-01-01T12:00:00Z'
+            temperatureC: 31.2
+            humidityPct: 68
+            windKph: 14.5
+            heatIndexC: 34.0
+            condition: { code: partly_cloudy, label: Partly cloudy }
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }

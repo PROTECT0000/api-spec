@@ -1,0 +1,22 @@
+post:
+  tags: [Alerts]
+  summary: Acknowledge an alert
+  parameters:
+    - $ref: '../components/parameters.yaml#/AlertId'
+  responses:
+    '200':
+      description: Alert acknowledged
+      content:
+        application/json:
+          schema: { $ref: '../components/schemas/alerts.yaml#/Alert' }
+          example:
+            id: al-2001
+            minerId: mnr-002
+            type: device_offline
+            severity: critical
+            status: acknowledged
+            message: Device has not reported for 10 minutes
+            createdAt: '2025-01-01T12:00:00Z'
+            acknowledgedAt: '2025-01-01T12:05:00Z'
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }
+    '404': { $ref: '../components/responses.yaml#/NotFound' }

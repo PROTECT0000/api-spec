@@ -1,0 +1,10 @@
+post:
+  tags: [Auth]
+  summary: Logout (invalidate session)
+  description: Invalidates the current token provided in the Authorization header.
+  security:
+    - TokenAuth: []
+  responses:
+    '204':
+      description: Logged out. Token invalidated.
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }

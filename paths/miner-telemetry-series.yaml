@@ -1,0 +1,40 @@
+get:
+  security: []
+  tags: [Telemetry]
+  summary: Time series of heat index and body temperature
+  description: Returns aggregated series for a miner over a time range, suitable for charts.
+  parameters:
+    - $ref: '../components/parameters.yaml#/MinerId'
+    - $ref: '../components/parameters.yaml#/FromTime'
+    - $ref: '../components/parameters.yaml#/ToTime'
+    - name: bucket
+      in: query
+      description: Aggregation bucket size.
+      schema: { type: string, enum: [minute, hour], default: hour }
+  responses:
+    '200':
+      description: Series points (heat index and body temperature)
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              items:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    timestamp: { type: string, format: date-time }
+                    heatIndexC: { type: number, nullable: true }
+                    bodyTemp: { type: number }
+                  required: [timestamp, bodyTemp]
+            required: [items]
+          example:
+            items:
+              - { timestamp: '2025-01-01T12:00:00Z', heatIndexC: 38.0, bodyTemp: 37.2 }
+              - { timestamp: '2025-01-01T13:00:00Z', heatIndexC: 38.3, bodyTemp: 37.3 }
+              - { timestamp: '2025-01-01T14:00:00Z', heatIndexC: 38.6, bodyTemp: 37.5 }
+              - { timestamp: '2025-01-01T15:00:00Z', heatIndexC: 37.9, bodyTemp: 37.1 }
+              - { timestamp: '2025-01-01T16:00:00Z', heatIndexC: 37.4, bodyTemp: 37.0 }
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }
+    '404': { $ref: '../components/responses.yaml#/NotFound' }

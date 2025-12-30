@@ -1,0 +1,49 @@
+Location:
+  type: object
+  properties:
+    lat:
+      type: number
+    lng:
+      type: number
+    altitudeM:
+      type: number
+      nullable: true
+  required: [lat, lng]
+
+Error:
+  type: object
+  properties:
+    code:
+      type: string
+    message:
+      type: string
+    details:
+      type: object
+      additionalProperties: true
+      nullable: true
+  required: [code, message]
+
+LoginRequest:
+  type: object
+  properties:
+    username:
+      type: string
+    password:
+      type: string
+      format: password
+  required: [username, password]
+
+LoginResponse:
+  type: object
+  properties:
+    token:
+      type: string
+      description: Opaque session token for Authorization header
+    userId:
+      type: string
+    name:
+      type: string
+    expiresAt:
+      type: string
+      format: date-time
+  required: [token, expiresAt]

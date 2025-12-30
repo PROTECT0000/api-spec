@@ -1,0 +1,39 @@
+get:
+  tags: [Logs]
+  summary: List logs (cursor pagination)
+  parameters:
+    - $ref: '../components/parameters.yaml#/Cursor'
+    - $ref: '../components/parameters.yaml#/PageSize'
+    - $ref: '../components/parameters.yaml#/FromTime'
+    - $ref: '../components/parameters.yaml#/ToTime'
+    - name: level
+      in: query
+      description: Filter by log level.
+      schema: { type: string, enum: [alert, warning, notice, info] }
+    - name: minerId
+      in: query
+      description: Optional filter by miner ID.
+      schema: { type: string }
+  responses:
+    '200':
+      description: A page of logs
+      content:
+        application/json:
+          schema: { $ref: '../components/schemas/logs.yaml#/LogEntryList' }
+          example:
+            items:
+              - id: log-1
+                timestamp: '2025-01-01T12:00:00Z'
+                level: alert
+                message: Device offline detected for mnr-002
+                minerId: mnr-002
+                context: { deviceSerial: DEV-3B77FF }
+              - id: log-2
+                timestamp: '2025-01-01T12:03:00Z'
+                level: notice
+                message: Heat index reading ingested
+                minerId: mnr-001
+                context: { heatIndexC: 38.0 }
+            nextCursor: c:eyJwIjozfQ
+            hasMore: true
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }

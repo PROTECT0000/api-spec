@@ -1,0 +1,19 @@
+get:
+  tags: [Map]
+  summary: Get background image for pit map
+  description: Returns the configured background image URL for the open pit map view.
+  operationId: getMapBackground
+  responses:
+    '200':
+      description: Background image URL
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/map.yaml#/MapBackground'
+          examples:
+            default:
+              value:
+                url: https://i.ibb.co.com/99vkCc0x/pitmap.png
+    '401':
+      $ref: '../components/responses.yaml#/Unauthorized'
+

@@ -1,0 +1,88 @@
+openapi: 3.0.3
+info:
+  title: Miner Monitoring API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+tags:
+  - name: Auth
+    description: Token-based authentication (opaque)
+  - name: Health
+    description: Service liveness and readiness
+  - name: Miners
+    description: Miner registry and profiles
+  - name: Telemetry
+    description: Telemetry ingestion and retrieval
+  - name: Alerts
+    description: Critical alerts and acknowledgements
+  - name: Logs
+    description: Event and telemetry logs
+  - name: Map
+    description: Map configuration and assets
+
+paths:
+  /stats:
+    $ref: ./paths/stats.yaml
+  /stats/avg-body-temp:
+    $ref: ./paths/stats-avg-body-temp.yaml
+  /stats/online-series:
+    $ref: ./paths/stats-online-series.yaml
+  /auth/login:
+    $ref: ./paths/auth-login.yaml
+  /auth/logout:
+    $ref: ./paths/auth-logout.yaml
+  /health:
+    $ref: ./paths/health.yaml
+  /miners:
+    $ref: ./paths/miners.yaml
+  /miners/{minerId}:
+    $ref: ./paths/miner-by-id.yaml
+  /miners/{minerId}/profile-image:
+    $ref: ./paths/miner-profile-image.yaml
+  /miners/positions:
+    $ref: ./paths/miner-positions.yaml
+  /miners/{minerId}/telemetry:
+    $ref: ./paths/miner-telemetry.yaml
+  /miners/{minerId}/telemetry/series:
+    $ref: ./paths/miner-telemetry-series.yaml
+  /map/background:
+    $ref: ./paths/map-background.yaml
+  /alerts:
+    $ref: ./paths/alerts.yaml
+  /alerts/{alertId}/acknowledge:
+    $ref: ./paths/alerts-acknowledge.yaml
+  /logs:
+    $ref: ./paths/logs.yaml
+  /alarm/trigger:
+    $ref: ./paths/alarm-trigger.yaml
+  /cctvs:
+    $ref: ./paths/cctvs.yaml
+  /weather:
+    $ref: ./paths/weather.yaml
+  /weather/series:
+    $ref: ./paths/weather-series.yaml
+  /weather/forecast:
+    $ref: ./paths/weather-forecast.yaml
+
+components:
+  securitySchemes:
+    TokenAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque
+      description: "Send `Authorization: Bearer <token>` with an opaque, non-JWT session token."
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Provide your API key in the X-API-Key header.
+  parameters:
+    $ref: ./components/parameters.yaml
+  responses:
+    $ref: ./components/responses.yaml
+  schemas:
+    $ref: ./components/schemas/index.yaml
+
+security:
+  - TokenAuth: []
+  - ApiKeyAuth: []

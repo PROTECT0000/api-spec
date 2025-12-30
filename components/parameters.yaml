@@ -1,0 +1,44 @@
+Cursor:
+  name: cursor
+  in: query
+  description: Opaque cursor for lazy loading. Pass the `nextCursor` from the previous response to fetch the next page.
+  schema:
+    type: string
+PageSize:
+  name: pageSize
+  in: query
+  description: Number of items to return (max 200).
+  schema:
+    type: integer
+    minimum: 1
+    maximum: 200
+    default: 50
+FromTime:
+  name: from
+  in: query
+  description: Filter from timestamp (inclusive, RFC 3339).
+  schema:
+    type: string
+    format: date-time
+ToTime:
+  name: to
+  in: query
+  description: Filter to timestamp (exclusive, RFC 3339).
+  schema:
+    type: string
+    format: date-time
+MinerId:
+  name: minerId
+  in: path
+  required: true
+  description: Miner identifier.
+  schema:
+    type: string
+AlertId:
+  name: alertId
+  in: path
+  required: true
+  description: Alert identifier.
+  schema:
+    type: string
+

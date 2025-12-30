@@ -1,0 +1,66 @@
+Camera:
+  $ref: ./camera.yaml#/Camera
+CameraList:
+  $ref: ./camera.yaml#/CameraList
+
+Weather:
+  $ref: ./weather.yaml#/Weather
+WeatherForecast:
+  $ref: ./weather.yaml#/WeatherForecast
+WeatherForecastItem:
+  $ref: ./weather.yaml#/WeatherForecastItem
+WeatherSeries:
+  $ref: ./weather.yaml#/WeatherSeries
+AvgBodyTemp:
+  $ref: ./weather.yaml#/AvgBodyTemp
+
+OnlineSeries:
+  $ref: ./telemetry.yaml#/OnlineSeries
+
+StatsOverview:
+  $ref: ./stats.yaml#/StatsOverview
+
+Miner:
+  $ref: ./miners.yaml#/Miner
+MinerCreate:
+  $ref: ./miners.yaml#/MinerCreate
+MinerUpdate:
+  $ref: ./miners.yaml#/MinerUpdate
+MinerList:
+  $ref: ./miners.yaml#/MinerList
+MinerPosition:
+  $ref: ./miners.yaml#/MinerPosition
+MinerPositionList:
+  $ref: ./miners.yaml#/MinerPositionList
+
+MapBackground:
+  $ref: ./map.yaml#/MapBackground
+
+MinerProfileImage:
+  $ref: ./miners.yaml#/MinerProfileImage
+
+Telemetry:
+  $ref: ./telemetry.yaml#/Telemetry
+TelemetryIngest:
+  $ref: ./telemetry.yaml#/TelemetryIngest
+TelemetryList:
+  $ref: ./telemetry.yaml#/TelemetryList
+
+Alert:
+  $ref: ./alerts.yaml#/Alert
+AlertList:
+  $ref: ./alerts.yaml#/AlertList
+
+LogEntry:
+  $ref: ./logs.yaml#/LogEntry
+LogEntryList:
+  $ref: ./logs.yaml#/LogEntryList
+
+Location:
+  $ref: ./common.yaml#/Location
+Error:
+  $ref: ./common.yaml#/Error
+LoginRequest:
+  $ref: ./common.yaml#/LoginRequest
+LoginResponse:
+  $ref: ./common.yaml#/LoginResponse

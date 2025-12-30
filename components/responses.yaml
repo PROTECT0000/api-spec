@@ -1,0 +1,36 @@
+Unauthorized:
+  description: Authentication required or token invalid.
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/common.yaml#/Error'
+      example:
+        code: UNAUTHORIZED
+        message: Missing or invalid token
+BadRequest:
+  description: Invalid input.
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/common.yaml#/Error'
+      example:
+        code: BAD_REQUEST
+        message: Invalid request body
+NotFound:
+  description: Resource not found.
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/common.yaml#/Error'
+      example:
+        code: NOT_FOUND
+        message: Miner not found
+Conflict:
+  description: Resource conflict.
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/common.yaml#/Error'
+      example:
+        code: CONFLICT
+        message: Miner already exists

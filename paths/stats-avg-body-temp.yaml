@@ -1,0 +1,23 @@
+get:
+  tags: [Health]
+  summary: Average body temperature of miners
+  description: Returns the current average body temperature across miners, optionally filtered by status.
+  parameters:
+    - name: status
+      in: query
+      description: Filter miners by device status.
+      schema:
+        type: string
+        enum: [online, offline, all]
+        default: online
+  responses:
+    '200':
+      description: Average body temperature
+      content:
+        application/json:
+          schema: { $ref: '../components/schemas/weather.yaml#/AvgBodyTemp' }
+          example:
+            averageBodyTempC: 37.4
+            sampleSize: 12
+            computedAt: '2025-01-01T12:00:00Z'
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }

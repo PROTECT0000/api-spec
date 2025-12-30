@@ -1,0 +1,78 @@
+Telemetry:
+  type: object
+  properties:
+    id:
+      type: string
+    minerId:
+      type: string
+    timestamp:
+      type: string
+      format: date-time
+    location:
+      $ref: './common.yaml#/Location'
+    bodyTemp:
+      type: number
+    heatIndexC:
+      type: number
+      nullable: true
+    fallDetected:
+      type: boolean
+    deviceStatus:
+      type: string
+      enum: [online, offline]
+    receivedAt:
+      type: string
+      format: date-time
+  required: [id, minerId, timestamp, location, bodyTemp, fallDetected, deviceStatus, receivedAt]
+
+TelemetryIngest:
+  type: object
+  properties:
+    timestamp:
+      type: string
+      format: date-time
+    location:
+      $ref: './common.yaml#/Location'
+    bodyTemp:
+      type: number
+    heatIndexC:
+      type: number
+      nullable: true
+    fallDetected:
+      type: boolean
+    deviceStatus:
+      type: string
+      enum: [online, offline]
+  required: [timestamp, location, bodyTemp, fallDetected, deviceStatus]
+
+TelemetryList:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Telemetry'
+    nextCursor:
+      type: string
+      nullable: true
+    hasMore:
+      type: boolean
+  required: [items, hasMore]
+
+OnlineSeries:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+        properties:
+          timestamp:
+            type: string
+            format: date-time
+          online:
+            type: integer
+          total:
+            type: integer
+        required: [timestamp, online, total]
+  required: [items]

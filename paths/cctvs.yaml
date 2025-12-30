@@ -1,0 +1,24 @@
+get:
+  tags: [Health]
+  summary: List CCTV cameras (cursor pagination)
+  parameters:
+    - $ref: '../components/parameters.yaml#/Cursor'
+    - $ref: '../components/parameters.yaml#/PageSize'
+    - name: status
+      in: query
+      description: Optional filter by camera status.
+      schema: { type: string, enum: [online, offline] }
+  responses:
+    '200':
+      description: A page of cameras
+      content:
+        application/json:
+          schema: { $ref: '../components/schemas/camera.yaml#/CameraList' }
+          example:
+            items:
+              - { id: cam-001, name: Gate North, location: Entrance A, status: online }
+              - { id: cam-002, name: Tunnel 3, location: Shaft 3B, status: offline }
+              - { id: cam-003, name: Main Yard, location: Yard Center, status: online }
+            nextCursor: null
+            hasMore: false
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }

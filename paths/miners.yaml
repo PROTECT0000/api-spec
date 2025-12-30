@@ -1,0 +1,98 @@
+get:
+  tags: [Miners]
+  summary: List miners (cursor pagination)
+  parameters:
+    - $ref: '../components/parameters.yaml#/Cursor'
+    - $ref: '../components/parameters.yaml#/PageSize'
+    - name: status
+      in: query
+      description: Optional filter by device status.
+      schema: { type: string, enum: [online, offline] }
+    - name: q
+      in: query
+      description: Optional search query (matches name, device, or team).
+      schema: { type: string }
+  responses:
+    '200':
+      description: A page of miners
+      content:
+        application/json:
+          schema: { $ref: '../components/schemas/miners.yaml#/MinerList' }
+          example:
+            items:
+              - minerId: mnr-001
+                name: Alice Carter
+                deviceSerial: DEV-9F2C1A
+                team: North Shift
+                lastSeen: '2025-01-01T12:05:00Z'
+                lastKnownLocation: { lat: -23.55, lng: 46.63 }
+                # altitude in meters above sea level (optional)
+                # lastKnownLocation: { lat: -23.55, lng: 46.63, altitudeM: 612 }
+                lastBodyTemp: 37.2
+                lastHeatIndexC: 38.6
+                lastSignalRssi: -62
+                lastBatteryPct: 78
+                zone: green
+                deviceStatus: online
+              - minerId: mnr-002
+                name: Bob Singh
+                deviceSerial: DEV-3B77FF
+                team: South Shift
+                lastSeen: '2025-01-01T11:58:12Z'
+                lastKnownLocation: { lat: -23.82, lng: 46.92, altitudeM: null }
+                lastBodyTemp: null
+                lastHeatIndexC: null
+                lastSignalRssi: null
+                lastBatteryPct: null
+                zone: gray
+                deviceStatus: offline
+              - minerId: mnr-003
+                name: Cara Nguyen
+                deviceSerial: DEV-77AA10
+                team: East Shift
+                lastSeen: '2025-01-01T12:04:10Z'
+                lastKnownLocation: { lat: -23.2, lng: 46.1, altitudeM: 605 }
+                lastBodyTemp: 37.9
+                lastHeatIndexC: 39.1
+                lastSignalRssi: -70
+                lastBatteryPct: 54
+                zone: red
+                deviceStatus: online
+            nextCursor: c:eyJwIjoxfQ
+            hasMore: true
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }
+
+post:
+  tags: [Miners]
+  summary: Register a miner
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema: { $ref: '../components/schemas/miners.yaml#/MinerCreate' }
+        example:
+          minerId: mnr-001
+          name: Alice Carter
+          deviceSerial: DEV-9F2C1A
+          team: North Shift
+  responses:
+    '201':
+      description: Miner registered
+      content:
+        application/json:
+          schema: { $ref: '../components/schemas/miners.yaml#/Miner' }
+          example:
+            minerId: mnr-010
+            name: Dana Lee
+            deviceSerial: DEV-XYZ123
+            team: West Shift
+            lastSeen: null
+            lastKnownLocation: null
+            lastBodyTemp: null
+            lastHeatIndexC: null
+            lastBatteryPct: null
+            zone: null
+            deviceStatus: offline
+    '400': { $ref: '../components/responses.yaml#/BadRequest' }
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }
+    '409': { $ref: '../components/responses.yaml#/Conflict' }

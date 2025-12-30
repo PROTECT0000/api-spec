@@ -1,0 +1,26 @@
+get:
+  tags: [Miners]
+  summary: Get miner by ID
+  parameters:
+    - $ref: '../components/parameters.yaml#/MinerId'
+  responses:
+    '200':
+      description: Miner details
+      content:
+        application/json:
+          schema: { $ref: '../components/schemas/miners.yaml#/Miner' }
+          example:
+            minerId: mnr-001
+            name: Alice Carter
+            deviceSerial: DEV-9F2C1A
+            team: North Shift
+            lastSeen: '2025-01-01T12:05:00Z'
+            lastKnownLocation: { lat: -23.55, lng: 46.63, altitudeM: 612 }
+            lastBodyTemp: 37.2
+            lastHeatIndexC: 38.6
+            lastSignalRssi: -62
+            lastBatteryPct: 78
+            zone: green
+            deviceStatus: online
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }
+    '404': { $ref: '../components/responses.yaml#/NotFound' }

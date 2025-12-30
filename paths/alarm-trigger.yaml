@@ -1,0 +1,32 @@
+post:
+  security: []
+  tags: [Alerts]
+  summary: Trigger site-wide alarm (siren)
+  description: Activates the site-wide alarm. This is a critical operation.
+  requestBody:
+    required: false
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            durationSec:
+              type: integer
+              minimum: 1
+              maximum: 600
+              description: Optional duration for alarm in seconds (default server-side).
+  responses:
+    '202':
+      description: Alarm trigger accepted
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              accepted: { type: boolean }
+              triggeredAt: { type: string, format: date-time }
+            required: [accepted, triggeredAt]
+          example:
+            accepted: true
+            triggeredAt: '2025-01-01T12:00:00Z'
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }

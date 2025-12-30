@@ -1,0 +1,74 @@
+get:
+  security: []
+  tags: [Telemetry]
+  summary: List telemetry for a miner (cursor pagination)
+  parameters:
+    - $ref: '../components/parameters.yaml#/MinerId'
+    - $ref: '../components/parameters.yaml#/Cursor'
+    - $ref: '../components/parameters.yaml#/PageSize'
+    - $ref: '../components/parameters.yaml#/FromTime'
+    - $ref: '../components/parameters.yaml#/ToTime'
+  responses:
+    '200':
+      description: A page of telemetry points
+      content:
+        application/json:
+          schema: { $ref: '../components/schemas/telemetry.yaml#/TelemetryList' }
+          example:
+            items:
+              - id: tel-1001
+                minerId: mnr-001
+                timestamp: '2025-01-01T12:00:00Z'
+                location: { lat: -23.547, lng: 46.635 }
+                bodyTemp: 37.2
+                heatIndexC: 38.0
+                fallDetected: false
+                deviceStatus: online
+                receivedAt: '2025-01-01T12:00:01Z'
+              - id: tel-1002
+                minerId: mnr-001
+                timestamp: '2025-01-01T12:00:10Z'
+                location: { lat: -23.548, lng: 46.634 }
+                bodyTemp: 37.1
+                heatIndexC: 37.9
+                fallDetected: false
+                deviceStatus: online
+                receivedAt: '2025-01-01T12:00:11Z'
+            nextCursor: c:eyJ0IjoiMjAyNS0wMS0wMVQxMjowMDoxMFoifQ
+            hasMore: true
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }
+    '404': { $ref: '../components/responses.yaml#/NotFound' }
+
+post:
+  security: []
+  tags: [Telemetry]
+  summary: Ingest telemetry for a miner
+  parameters:
+    - $ref: '../components/parameters.yaml#/MinerId'
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema: { $ref: '../components/schemas/telemetry.yaml#/TelemetryIngest' }
+        example:
+          timestamp: '2025-01-01T12:00:00Z'
+          location: { lat: -23.547, lng: 46.635 }
+          bodyTemp: 37.2
+          heatIndexC: 38.0
+          fallDetected: false
+          deviceStatus: online
+  responses:
+    '202':
+      description: Telemetry accepted
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              accepted: { type: boolean, example: true }
+              receivedAt: { type: string, format: date-time }
+            required: [accepted, receivedAt]
+          example: { accepted: true, receivedAt: '2025-01-01T12:00:01Z' }
+    '400': { $ref: '../components/responses.yaml#/BadRequest' }
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }
+    '404': { $ref: '../components/responses.yaml#/NotFound' }

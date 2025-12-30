@@ -1,0 +1,22 @@
+Camera:
+  type: object
+  properties:
+    id: { type: string }
+    name: { type: string }
+    location: { type: string, nullable: true }
+    status: { type: string, enum: [online, offline] }
+  required: [id, name, status]
+
+CameraList:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Camera'
+    nextCursor:
+      type: string
+      nullable: true
+    hasMore:
+      type: boolean
+  required: [items, hasMore]

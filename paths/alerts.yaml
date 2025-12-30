@@ -1,0 +1,39 @@
+get:
+  tags: [Alerts]
+  summary: List alerts (cursor pagination)
+  parameters:
+    - $ref: '../components/parameters.yaml#/Cursor'
+    - $ref: '../components/parameters.yaml#/PageSize'
+    - name: status
+      in: query
+      description: Filter by alert status.
+      schema: { type: string, enum: [open, acknowledged, resolved] }
+    - name: minerId
+      in: query
+      description: Optional filter by miner ID.
+      schema: { type: string }
+  responses:
+    '200':
+      description: A page of alerts
+      content:
+        application/json:
+          schema: { $ref: '../components/schemas/alerts.yaml#/AlertList' }
+          example:
+            items:
+              - id: al-2001
+                minerId: mnr-002
+                type: device_offline
+                severity: critical
+                status: open
+                message: Device has not reported for 10 minutes
+                createdAt: '2025-01-01T12:00:00Z'
+              - id: al-2002
+                minerId: mnr-001
+                type: abnormal_heart_rate
+                severity: warning
+                status: open
+                message: Heat index above threshold
+                createdAt: '2025-01-01T12:03:00Z'
+            nextCursor: c:eyJwIjoyfQ
+            hasMore: true
+    '401': { $ref: '../components/responses.yaml#/Unauthorized' }

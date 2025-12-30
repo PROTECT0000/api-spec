@@ -1,0 +1,23 @@
+get:
+  tags: [Miners]
+  summary: Get miner profile image
+  description: Returns the profile picture URL for a miner.
+  operationId: getMinerProfileImage
+  parameters:
+    - $ref: '../components/parameters.yaml#/MinerId'
+  responses:
+    '200':
+      description: Profile image metadata
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/miners.yaml#/MinerProfileImage'
+          examples:
+            sample:
+              value:
+                url: https://i.pravatar.cc/160?u=mnr-001
+    '401':
+      $ref: '../components/responses.yaml#/Unauthorized'
+    '404':
+      $ref: '../components/responses.yaml#/NotFound'
+

@@ -1,0 +1,26 @@
+StatsOverview:
+  type: object
+  properties:
+    miners:
+      type: object
+      properties:
+        total: { type: integer }
+        online: { type: integer }
+        offline: { type: integer }
+      required: [total, online, offline]
+    alerts:
+      type: object
+      properties:
+        open: { type: integer }
+        acknowledged: { type: integer }
+        resolved: { type: integer }
+        bySeverity:
+          type: object
+          properties:
+            critical: { type: integer }
+            warning: { type: integer }
+            info: { type: integer }
+          required: [critical, warning, info]
+      required: [open, acknowledged, resolved, bySeverity]
+  required: [miners, alerts]
+

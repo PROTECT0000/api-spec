@@ -1,0 +1,10 @@
+MapBackground:
+  type: object
+  description: Background image for the pit/map view.
+  properties:
+    url:
+      type: string
+      format: uri
+      description: Publicly accessible image URL to use as the map background.
+  required: [url]
+
